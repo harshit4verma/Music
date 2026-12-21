@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --apple-accent: #fa233b;
+  --apple-accent-soft: #fb5c74;
+  --bg-canvas: #fff9fb;
+  --bg-surface: rgba(255, 255, 255, 0.58);
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-card: rgba(255, 255, 255, 0.68);
+  --bg-input: rgba(255, 255, 255, 0.65);
+  --text-primary: #1d1d1f;
+  --text-secondary: #585864;
+  --border-subtle: rgba(255, 255, 255, 0.8);
+  --border-muted: rgba(29, 29, 31, 0.09);
+  --shadow-glass: 0 8px 32px rgba(29, 29, 31, 0.08);
+}
+
+html.theme-dark {
+  --bg-canvas: #1e1136;
+  --bg-surface: rgba(44, 26, 74, 0.54);
+  --bg-elevated: rgba(58, 34, 94, 0.74);
+  --bg-card: rgba(50, 30, 82, 0.62);
+  --bg-input: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: #d4cae8;
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --border-muted: rgba(255, 255, 255, 0.14);
+  --shadow-glass: 0 12px 36px rgba(18, 8, 40, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-elevated {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Slow animated mesh gradient blobs */
+@keyframes meshDriftA {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  50% {
+    transform: translate(8%, 10%) scale(1.12);
+  }
+  100% {
+    transform: translate(-4%, 5%) scale(0.96);
+  }
+}
+
+@keyframes meshDriftB {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  50% {
+    transform: translate(-10%, 8%) scale(1.08);
+  }
+  100% {
+    transform: translate(6%, -6%) scale(1.02);
+  }
+}
+
+@keyframes meshDriftC {
+  0% {
+    transform: translate(0%, 0%) scale(1.05);
+  }
+  50% {
+    transform: translate(7%, -9%) scale(0.94);
+  }
+  100% {
+    transform: translate(-6%, 4%) scale(1.1);
+  }
+}
+
+.animate-mesh-a {
+  animation: meshDriftA 18s ease-in-out infinite alternate;
+}
+
+.animate-mesh-b {
+  animation: meshDriftB 22s ease-in-out infinite alternate;
+}
+
+.animate-mesh-c {
+  animation: meshDriftC 25s ease-in-out infinite alternate;
+}
+
+/* Sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 140, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 140, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
